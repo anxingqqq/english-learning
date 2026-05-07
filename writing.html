@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>写作练习 - 英语升学考试</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">E</span>
+        英语升学考试
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="writing.html" class="active">写作练习</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 写作页面标题 -->
+  <div class="writing-header">
+    <div class="container">
+      <a href="index.html" class="back-btn">← 返回首页</a>
+      <h2>写作练习</h2>
+    </div>
+  </div>
+
+  <!-- 筛选栏 -->
+  <div class="filter-bar">
+    <div class="container" id="filterBar">
+      <button class="filter-btn active" data-filter="all">全部</button>
+      <button class="filter-btn" data-filter="考研英语">考研英语</button>
+      <button class="filter-btn" data-filter="专升本英语">专升本英语</button>
+      <button class="filter-btn" data-filter="easy">简单</button>
+      <button class="filter-btn" data-filter="medium">中等</button>
+      <button class="filter-btn" data-filter="hard">困难</button>
+    </div>
+  </div>
+
+  <!-- 统计 -->
+  <div class="container">
+    <div class="stats-bar" id="statsBar">
+      <!-- JS 渲染 -->
+    </div>
+  </div>
+
+  <!-- 题目列表 -->
+  <section class="prompts-section">
+    <div class="container">
+      <div class="prompt-grid" id="promptGrid">
+        <!-- JS 渲染 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 历史记录 -->
+  <section class="history-section">
+    <div class="container">
+      <h3 style="font-size:20px; font-weight:600; margin-bottom:16px;">我的练习记录</h3>
+      <div id="historyList">
+        <!-- JS 渲染 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 写作工作区（全屏弹窗） ========== -->
+  <div class="writing-workspace" id="writingWorkspace">
+    <!-- 顶部栏 -->
+    <div class="ws-header">
+      <div class="ws-header-left">
+        <button class="back-btn" onclick="closeWorkspace()">← 返回</button>
+        <h3 id="wsTitle">写作</h3>
+      </div>
+      <div class="ws-timer" id="wsTimer">⏱ 00:00</div>
+      <div class="ws-actions">
+        <button class="btn btn-outline btn-sm" onclick="startTimer()">开始计时</button>
+        <button class="btn btn-outline btn-sm" onclick="resetTimer()">重置</button>
+        <button class="btn btn-primary btn-sm" onclick="saveEssay()">💾 保存</button>
+      </div>
+    </div>
+
+    <!-- 主体 -->
+    <div class="ws-body">
+      <!-- 左侧：题目信息 -->
+      <div class="ws-sidebar" id="wsSidebar">
+        <!-- JS 渲染 -->
+      </div>
+
+      <!-- 右侧：编辑器 -->
+      <div class="ws-main">
+        <div class="editor-toolbar">
+          <span class="word-count">字数：<span class="count-num" id="wordCount">0</span> 词</span>
+          <span id="saveStatus"></span>
+        </div>
+        <textarea id="essayEditor" placeholder="在此开始写作..."></textarea>
+
+        <!-- 范文区域 -->
+        <div class="sample-section">
+          <button class="sample-toggle" id="sampleToggle" onclick="toggleSample()">
+            📖 查看范文
+          </button>
+          <div class="sample-content" id="sampleContent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <p>英语升学考试学习平台 | 从零开始，每天进步一点点</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/writing.js"></script>
+
+</body>
+</html>

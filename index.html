@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英语升学考试学习平台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">E</span>
+        英语升学考试
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">首页</a></li>
+        <li><a href="writing.html">写作练习</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 英雄区 -->
+  <section class="hero">
+    <h1>从零开始，学好英语</h1>
+    <p class="subtitle">考研英语 · 专升本英语</p>
+    <p class="desc">专为升学考试设计的英语学习平台，零基础也能跟得上，循序渐进提升英语能力。</p>
+  </section>
+
+  <!-- 学习模块 -->
+  <section class="modules-section">
+    <div class="container">
+      <h2 class="section-title">学习模块</h2>
+      <p class="section-subtitle">选择模块开始你的学习之旅</p>
+      <div class="modules-grid" id="modulesGrid">
+        <!-- JS 动态渲染 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 学习小贴士 -->
+  <section class="tips-section">
+    <div class="container">
+      <h2 class="section-title">学习指南</h2>
+      <p class="section-subtitle">给初学者的建议</p>
+      <div class="tips-grid" id="tipsGrid">
+        <!-- JS 动态渲染 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <p>英语升学考试学习平台 | 从零开始，每天进步一点点</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script>
+    // ========== 渲染模块卡片 ==========
+    const modulesGrid = document.getElementById('modulesGrid');
+
+    SITE_DATA.modules.forEach(mod => {
+      const card = document.createElement('div');
+      card.className = 'module-card';
+
+      const isActive = mod.status === 'active';
+      const badgeClass = isActive ? 'badge-active' : 'badge-coming';
+      const badgeText = isActive ? '学习中' : '即将上线';
+
+      card.innerHTML = `
+        <span class="badge ${badgeClass}">${badgeText}</span>
+        <div class="icon" style="background: ${mod.color}20; color: ${mod.color}">
+          ${mod.icon}
+        </div>
+        <h3>${mod.title}</h3>
+        <p>${mod.description}</p>
+      `;
+
+      if (isActive) {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', () => {
+          window.location.href = `${mod.id}.html`;
+        });
+      }
+
+      modulesGrid.appendChild(card);
+    });
+
+    // ========== 渲染学习指南 ==========
+    const tipsGrid = document.getElementById('tipsGrid');
+
+    SITE_DATA.learningTips.forEach(tip => {
+      const card = document.createElement('div');
+      card.className = 'tip-card';
+      card.innerHTML = `
+        <h4>${tip.title}</h4>
+        <ul>
+          ${tip.tips.map(t => `<li>${t}</li>`).join('')}
+        </ul>
+      `;
+      tipsGrid.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>
